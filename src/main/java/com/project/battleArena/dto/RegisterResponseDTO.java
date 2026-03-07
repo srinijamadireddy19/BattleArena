@@ -1,7 +1,10 @@
 package com.project.battleArena.dto;
 
+import lombok.Data;
+
+@Data
 public class RegisterResponseDTO {
-    private String id;
+    private Long id;
     private String name;
     private String email;
 

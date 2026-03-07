@@ -9,9 +9,9 @@ import com.project.battleArena.exception.UserAlreadyExistsException;
 import com.project.battleArena.exception.InvalidPasswordException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import com.project.battleArena.dto.UserRequestDTO;
-import com.project.battleArena.dto.UserResponseDTO;
 import com.project.battleArena.dto.RegisterRequestDTO;
 import com.project.battleArena.dto.RegisterResponseDTO;
+import com.project.battleArena.entity.Role;
 
 @Service
 public class UsersService {
@@ -22,10 +22,6 @@ public class UsersService {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
-    private UserResponseDTO mapToResponseDTO(Users user) {
-
-    }
-
     private UserRequestDTO mapToUserRequestDTO(RegisterRequestDTO registerRequestDTO) {
         UserRequestDTO userRequestDTO = new UserRequestDTO();
         userRequestDTO.setName(registerRequestDTO.getName());
@@ -34,15 +30,15 @@ public class UsersService {
         return userRequestDTO;
     }
 
-    private User mapToUser(RegisterRequestDTO registerRequestDTO) {
-        User user = new User();
+    private Users mapToUser(RegisterRequestDTO registerRequestDTO) {
+        Users user = new Users();
         user.setName(registerRequestDTO.getName());
         user.setEmail(registerRequestDTO.getEmail());
         user.setPassword(registerRequestDTO.getPassword());
         return user;
     }
 
-    private RegisterResponseDTO mapToRegisterResponseDTO(User user) {
+    private RegisterResponseDTO mapToRegisterResponseDTO(Users user) {
         RegisterResponseDTO registerResponseDTO = new RegisterResponseDTO();
         registerResponseDTO.setId(user.getId());
         registerResponseDTO.setName(user.getName());
@@ -68,14 +64,14 @@ public class UsersService {
             throw new InvalidPasswordException("Invalid password");
         }
 
-        User user = mapToUser(registerRequestDTO);
+        Users user = mapToUser(registerRequestDTO);
         user.setName(registerRequestDTO.getName());
         user.setEmail(registerRequestDTO.getEmail());
         user.setPassword(passwordEncoder.encode(registerRequestDTO.getPassword()));
         user.setRole(Role.CANDIDATE);
         //check if date is automatically set. now i am assuming it will be set
 
-        User savedUser = usersRepository.save(user);
+        Users savedUser = usersRepository.save(user);
 
         return mapToRegisterResponseDTO(savedUser);
 

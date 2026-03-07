@@ -5,6 +5,10 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.project.battleArena.dto.RegisterRequestDTO;
+import com.project.battleArena.dto.RegisterResponseDTO;
+import com.project.battleArena.service.UsersService;
+
 @RestController
 public class UserController {
     
