@@ -19,4 +19,9 @@ public class UserController {
     public RegisterResponseDTO registerUser(@RequestBody RegisterRequestDTO registerRequestDTO) {
         return usersService.registerUser(registerRequestDTO);
     }
+
+    @PostMapping("/login")
+    public String loginUser(@RequestBody LoginRequest loginRequest) {
+        return usersService.loginUser(loginRequestDTO);
+    }
 }
